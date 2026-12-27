@@ -1,0 +1,3 @@
+# Keep DOS line endings (CRLF): MASM 4.0 needs them
+*.ASM -text diff
+*.TXT -text diff

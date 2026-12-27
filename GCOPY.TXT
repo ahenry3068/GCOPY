@@ -1,0 +1,28 @@
+GCOPY v0.1  -  copy files from the Gotek USB stick (Tandy 1000 TX)
+
+BUILD (MASM 4.0), after copying GCOPY.ASM to the hard disk:
+    MASM GCOPY;
+    LINK GCOPY;                  (ignore "no stack segment")
+    EXE2BIN GCOPY.EXE GCOPY.COM
+
+USE
+    GCOPY DIR                    list the root folder of the stick
+    GCOPY DIR \GAMES             list a folder
+    GCOPY GET \GAMES\KEEN.ZIP    copy to the current folder
+    GCOPY GET \GAMES\*.ZIP C:\DL copy all ZIP files to C:\DL
+    GCOPY GET \README.TXT C:\R.TXT   copy and rename
+
+NOTES
+  - Names are the 8.3 short names that DIR shows. Long Windows names
+    appear as e.g. MYLONG~1.ZIP.
+  - * and ? work in the file name, not in folder names.
+  - The destination must be on the hard disk (C: etc.), not A: or B:,
+    because GCOPY uses the floppy controller while it runs.
+  - The copied file keeps its original date and time.
+  - Esc stops a copy and deletes the partial file.
+  - GCOPY never writes to the USB stick.
+  - Keep any image loaded on the Gotek. After GCOPY finishes, the
+    Gotek returns to normal floppy mode.
+  - Errorlevel 0 = OK, 1 = something failed.
+
+Expected speed: about 20 KB/s (1 MB in under a minute).
